@@ -1,0 +1,74 @@
+{
+  "b2-hook": {
+    "file": "audio/vo/b2-hook.mp3",
+    "text": "Planning a walk or a run? Not sure when the weather is right?",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "seconds": 4.44,
+    "peak_db": -6.0
+  },
+  "b3a-add-place": {
+    "file": "audio/vo/b3a-add-place.mp3",
+    "text": "Add a place, search for your city, and pick a result.",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "seconds": 3.768,
+    "peak_db": -5.3
+  },
+  "b3b-forecast": {
+    "file": "audio/vo/b3b-forecast.mp3",
+    "text": "Each hour gets a score for walk, run, cycle or dining.",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "seconds": 4.584,
+    "peak_db": -4.7
+  },
+  "b3c-alert": {
+    "file": "audio/vo/b3c-alert.mp3",
+    "text": "Set an alert for one activity at one place.",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "seconds": 3.576,
+    "peak_db": -5.3
+  },
+  "b4a-card-score": {
+    "file": "audio/vo/b4a-card-score.mp3",
+    "text": "Every score has a label.",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "seconds": 1.872,
+    "peak_db": -2.5
+  },
+  "b4b-card-offline": {
+    "file": "audio/vo/b4b-card-offline.mp3",
+    "text": "Offline, the last forecast still shows.",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "seconds": 3.288,
+    "peak_db": -5.1
+  },
+  "b4c-card-window": {
+    "file": "audio/vo/b4c-card-window.mp3",
+    "text": "One good window, one alert.",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "seconds": 1.872,
+    "peak_db": -6.5
+  },
+  "b5-built-with": {
+    "file": "audio/vo/b5-built-with.mp3",
+    "text": "Built with Expo, React Native and Go.",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "seconds": 2.952,
+    "peak_db": -4.8
+  },
+  "b6-cta": {
+    "file": "audio/vo/b6-cta.mp3",
+    "text": "The code is on GitHub.",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "seconds": 1.872,
+    "peak_db": -3.0
+  }
+}

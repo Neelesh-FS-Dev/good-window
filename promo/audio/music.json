@@ -1,0 +1,12 @@
+{
+  "track": "Crimson Anthem",
+  "series": "Acoustic folk, mood Cheerful, 96 BPM, A major, 1:30 (from the library's own listing)",
+  "author": "Kaino Free Asset Library (kaino.dev, operated by Kainotomic)",
+  "source_url": "https://kaino.dev/library/music",
+  "download_url": "https://kaino.dev/api/library/music/acoustic-folk-06/download?format=wav",
+  "licence": "CC0 1.0 Universal (public domain dedication), as stated on kaino.dev/library/music. No credit required; credit given anyway.",
+  "licence_checked": "2026-12-04",
+  "file": "audio/music.wav",
+  "source_file": "crimson-anthem.wav, 16.4 MB, 48 kHz stereo PCM, 90.0 s (downloaded 2026-12-04)",
+  "not_auditioned": "The build cannot listen to audio. The track was chosen from the library's listing (mood, tempo, length, licence). Listen to the final render before publishing."
+}

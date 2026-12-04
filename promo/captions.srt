@@ -1,0 +1,39 @@
+1
+00:00:02,650 --> 00:00:07,090
+Planning a walk or a run?
+Not sure when the weather is right?
+
+2
+00:00:07,550 --> 00:00:11,318
+Add a place, search for your city,
+and pick a result.
+
+3
+00:00:16,050 --> 00:00:20,634
+Each hour gets a score
+for walk, run, cycle or dining.
+
+4
+00:00:24,050 --> 00:00:27,626
+Set an alert for one activity
+at one place.
+
+5
+00:00:28,083 --> 00:00:29,955
+Every score has a label.
+
+6
+00:00:30,417 --> 00:00:33,705
+Offline, the last forecast still shows.
+
+7
+00:00:34,183 --> 00:00:36,055
+One good window, one alert.
+
+8
+00:00:36,517 --> 00:00:39,469
+Built with Expo, React Native and Go.
+
+9
+00:00:40,517 --> 00:00:42,389
+The code is on GitHub.

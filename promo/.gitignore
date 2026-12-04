@@ -1,0 +1,23 @@
+# Promo build outputs and large intermediates. Text outputs in outputs/ are committed.
+remotion/node_modules/
+remotion/build/
+raw/
+tmp/
+audio/vo/*.mp3
+audio/**/*.wav
+sfx/*.wav
+sfx/source/
+.venv/
+tools/node_modules/
+remotion/public/
+remotion/src/data/
+*.webm
+.DS_Store
+
+# Videos and renders stay on disk, not in git
+outputs/*.mp4
+outputs/*.png
+
+# Personal writing (LinkedIn post, portfolio text): kept on disk, not committed
+outputs/linkedin-post.txt
+outputs/portfolio-description.md

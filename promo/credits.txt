@@ -1,0 +1,69 @@
+Good Window promo: credits and licences
+Prepared 2026-12-04. Status: final renders done (see outputs/storyboard.md, "Status and open items").
+
+VOICEOVER
+  Voice:      en-US-AndrewMultilingualNeural (Microsoft Edge online neural voice), rate -5%
+  Generator:  edge-tts 7.4.2 (Python package; licence LGPL-3.0-only AND MIT)
+  Note:       the voice is served by Microsoft's online service. Check its terms before commercial use.
+  Files:      promo/audio/vo/*.mp3 (one per spoken line), promo/audio/vo/manifest.json (text, voice, rate, length)
+              normalised copies (-16 LUFS for the mix) are rebuilt by tools/mix.py into promo/audio/vo_norm/
+
+SOUND EFFECTS (freesound.org, Creative Commons 0)
+  Each licence was read on the sound's own freesound.org page on 2026-12-04. CC0 needs no attribution.
+  Trimmed, faded and level-set with promo/tools/make_sfx.py. Records: promo/sfx/sources.json.
+  rise.wav     "Riser sound effect short.wav" by syntheffects, freesound 685256
+               https://freesound.org/people/syntheffects/sounds/685256/   (first 2.9 s used)
+  whoosh.wav   "Fast whoosh, bamboo swoosh through air, version 1" by zapsplat.com, freesound 719636
+               https://freesound.org/people/zapsplat.com/sounds/719636/  (first 0.55 s used)
+  click.wav    "Click.mp3" by Magicturtle985, freesound 346126
+               https://freesound.org/people/Magicturtle985/sounds/346126/
+  chime.wav    "Thin bell ding 1" by Khrinx, freesound 333696
+               https://freesound.org/people/Khrinx/sounds/333696/        (first 2.0 s used)
+  Source files are previews (lossy mp3, 128 kbps class) as served by freesound.org: promo/sfx/source/.
+
+MUSIC
+  Track:    "Crimson Anthem", Kaino Free Asset Library (kaino.dev, operated by Kainotomic)
+  Licence:  CC0 1.0 Universal (public domain dedication), as stated on https://kaino.dev/library/music.
+            No credit required; credited here anyway.
+  Source:   https://kaino.dev/api/library/music/acoustic-folk-06/download?format=wav (downloaded 2026-12-04)
+  Use:      90 s, mixed at -22 LUFS and ducked under the voice. Licence record: promo/audio/music.json.
+            The WAV copy was removed in the clean-up; download it again from the URL in that file to rebuild the mix.
+  Not used: Pixabay Music (HTTP 403 from the build machine); YouTube Audio Library (needs a Google sign-in);
+            freesound.org (search returned loops and stems).
+  The build could not listen to the track. It was chosen from the library's listing (mood, tempo, length, licence).
+
+FONTS
+  Inter (Latin subset, weights 400, 600, 700, 800)
+  Licence: SIL Open Font License 1.1. Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+  Source: @fontsource/inter 5.3.0 (npm). Files copied by promo/tools/sync_assets.sh.
+
+LIVE APP FOOTAGE
+  Source:   localhost, recorded 2026-12-04 (approved for this build). Not a public deployment, not a device recording.
+  Web app:  the repo's mobile/ app, exported for the web with `npx expo export -p web` (react-native-web, react-dom).
+            No app source was changed.
+  API:      the repo's api/ service, run in a local Docker Compose stack with Postgres 16 and Redis 7 container
+            images. Those images only run the app; they are not in the video, and their licences were not checked.
+  Files:    promo/raw/*.mp4 (three flows), promo/cursor-path.json (recorded moves and clicks)
+
+BRAND
+  App icon: mobile/assets/icon.png (this repository's own asset, read only, not modified).
+
+DATA SHOWN IN THE VIDEO
+  Weather data by Open-Meteo.com (attribution required by docs/PROVIDERS.md).
+  The free Open-Meteo endpoint is non-commercial only. docs/PROVIDERS.md marks a commercial plan as a launch blocker.
+
+SOFTWARE USED TO BUILD
+  Remotion 4.0.548 (renders the video). Licence: Remotion Free License for individuals and for-profit
+    organisations with up to 3 employees, and non-profits. Other organisations need a Company License.
+    Eligibility not checked.
+  Playwright 1.65.2 (Apache-2.0) and Chromium (revision 1255, installed by Playwright) for the recorder,
+    promo/tools/record.mjs. Used 2026-12-04 to record the three flows from the local web build at localhost.
+  Colima and Docker Compose (local container runtime and compose), used only to run the app for recording.
+  ffmpeg 9.1 (Homebrew build, H.264 and AAC encoders).
+  Pillow (HPND) for review images and the contact sheet.
+  Node.js 26.13.1, Python 3.15.2.
+
+NOT USED
+  Pixabay Sound Effects (HTTP 403). ffmpeg-generated tones (replaced by the CC0 sounds above).
+  Noto Sans Devanagari (no Devanagari text in the script).
+  Hindi voice (hi-IN-MadhurNeural) from the earlier Hinglish version (not used; its archive was removed).

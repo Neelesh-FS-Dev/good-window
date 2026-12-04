@@ -1,0 +1,132 @@
+{
+  "voice_mode": "neural",
+  "language": "en",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-5%",
+  "lead_pad": 0.15,
+  "tail_pad": 0.3,
+  "fps": 30,
+  "target_seconds": 40.0,
+  "total_seconds": 42.866667,
+  "beats": [
+    {
+      "id": "b1-logo",
+      "name": "Logo reveal",
+      "start": 0.0,
+      "duration": 2.5,
+      "vo": null,
+      "vo_seconds": 0.0,
+      "vo_offset": 0.0,
+      "vo_file": null,
+      "on_screen": "App icon blooms in, then the 'Good Window' wordmark."
+    },
+    {
+      "id": "b2-hook",
+      "name": "Hook",
+      "start": 2.5,
+      "duration": 4.9,
+      "vo": "Planning a walk or a run?\nNot sure when the weather is right?",
+      "vo_seconds": 4.44,
+      "vo_offset": 0.15,
+      "vo_file": "audio/vo/b2-hook.mp3",
+      "on_screen_large": "Planning a walk or a run?\nNot sure when the weather is right?"
+    },
+    {
+      "id": "b3a-add-place",
+      "name": "Live app flow 1: add a place",
+      "start": 7.4,
+      "duration": 8.5,
+      "vo": "Add a place, search for your city,\nand pick a result.",
+      "vo_seconds": 3.768,
+      "vo_offset": 0.15,
+      "vo_file": "audio/vo/b3a-add-place.mp3",
+      "on_screen_caption": "Add a place: search, then pick a result"
+    },
+    {
+      "id": "b3b-forecast",
+      "name": "Live app flow 2: forecast and activities",
+      "start": 15.9,
+      "duration": 8.0,
+      "vo": "Each hour gets a score\nfor walk, run, cycle or dining.",
+      "vo_seconds": 4.584,
+      "vo_offset": 0.15,
+      "vo_file": "audio/vo/b3b-forecast.mp3",
+      "on_screen_caption": "48-hour forecast, one score per activity"
+    },
+    {
+      "id": "b3c-alert",
+      "name": "Live app flow 3: alert",
+      "start": 23.9,
+      "duration": 4.033333,
+      "vo": "Set an alert for one activity\nat one place.",
+      "vo_seconds": 3.576,
+      "vo_offset": 0.15,
+      "vo_file": "audio/vo/b3c-alert.mp3",
+      "on_screen_caption": "Alerts for a place, per activity"
+    },
+    {
+      "id": "b4a-card-score",
+      "name": "Feature card 1",
+      "start": 27.933333,
+      "duration": 2.333333,
+      "vo": "Every score has a label.",
+      "vo_seconds": 1.872,
+      "vo_offset": 0.15,
+      "vo_file": "audio/vo/b4a-card-score.mp3",
+      "card": {
+        "title": "Scores with labels",
+        "line": "Great, Good, Fair, Poor or Avoid."
+      }
+    },
+    {
+      "id": "b4b-card-offline",
+      "name": "Feature card 2",
+      "start": 30.266667,
+      "duration": 3.766667,
+      "vo": "Offline, the last forecast still shows.",
+      "vo_seconds": 3.288,
+      "vo_offset": 0.15,
+      "vo_file": "audio/vo/b4b-card-offline.mp3",
+      "card": {
+        "title": "Works offline",
+        "line": "Your last saved forecast stays on the phone."
+      }
+    },
+    {
+      "id": "b4c-card-window",
+      "name": "Feature card 3",
+      "start": 34.033333,
+      "duration": 2.333333,
+      "vo": "One good window, one alert.",
+      "vo_seconds": 1.872,
+      "vo_offset": 0.15,
+      "vo_file": "audio/vo/b4c-card-window.mp3",
+      "card": {
+        "title": "One window, one alert",
+        "line": "Each good window is alerted at most once."
+      }
+    },
+    {
+      "id": "b5-built-with",
+      "name": "Built with",
+      "start": 36.366667,
+      "duration": 4.0,
+      "vo": "Built with Expo, React Native and Go.",
+      "vo_seconds": 2.952,
+      "vo_offset": 0.15,
+      "vo_file": "audio/vo/b5-built-with.mp3",
+      "on_screen": "Built with. Chips: Expo, React Native, Go, PostgreSQL, Redis, Open-Meteo. Attribution: Weather data by Open-Meteo.com"
+    },
+    {
+      "id": "b6-cta",
+      "name": "Call to action",
+      "start": 40.366667,
+      "duration": 2.5,
+      "vo": "The code is on GitHub.",
+      "vo_seconds": 1.872,
+      "vo_offset": 0.15,
+      "vo_file": "audio/vo/b6-cta.mp3",
+      "on_screen": "Good Window end card. Repo link from config.json. App link: MISSING (see facts.json project.app_link), shown only once config.json has one."
+    }
+  ]
+}

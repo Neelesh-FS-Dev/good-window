@@ -1,0 +1,6 @@
+{
+  "_about": "Links shown on the end card. app_link stays null while no public app URL exists; the end card then shows only repo_url, the public GitHub repo. The final render needs app_link or repo_url (tools/sync_assets.sh FINAL=1).",
+  "wordmark": "Good Window",
+  "repo_url": "https://github.com/Neelesh-FS-Dev/good-window",
+  "app_link": null
+}

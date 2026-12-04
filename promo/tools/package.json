@@ -1,0 +1,14 @@
+{
+  "name": "good-window-promo-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recorder for the Good Window promo (Playwright, Chromium). Used only from promo/.",
+  "type": "module",
+  "scripts": {
+    "record": "node record.mjs ..",
+    "check-recorder": "node --check record.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.2"
+  }
+}

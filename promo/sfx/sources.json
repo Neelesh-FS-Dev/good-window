@@ -1,0 +1,46 @@
+{
+  "whoosh": {
+    "file": "sfx/source/whoosh-719636.mp3",
+    "freesound_id": "719636",
+    "title": "Fast whoosh, bamboo swoosh through air, version 1",
+    "author": "zapsplat.com",
+    "page": "https://freesound.org/people/zapsplat.com/sounds/719636/",
+    "preview_url": "https://cdn.freesound.org/previews/719/719636_15601358-lq.mp3",
+    "licence": "Creative Commons 0 (CC0 1.0), shown on the sound page",
+    "licence_checked": "2026-12-04",
+    "bytes": 4464
+  },
+  "click": {
+    "file": "sfx/source/click-346126.mp3",
+    "freesound_id": "346126",
+    "title": "Click.mp3",
+    "author": "Magicturtle985",
+    "page": "https://freesound.org/people/Magicturtle985/sounds/346126/",
+    "preview_url": "https://cdn.freesound.org/previews/346/346126_5986478-lq.mp3",
+    "licence": "Creative Commons 0 (CC0 1.0), shown on the sound page",
+    "licence_checked": "2026-12-04",
+    "bytes": 1992
+  },
+  "rise": {
+    "file": "sfx/source/rise-685256.mp3",
+    "freesound_id": "685256",
+    "title": "Riser sound effect short.wav",
+    "author": "syntheffects",
+    "page": "https://freesound.org/people/syntheffects/sounds/685256/",
+    "preview_url": "https://cdn.freesound.org/previews/685/685256_12265588-lq.mp3",
+    "licence": "Creative Commons 0 (CC0 1.0), shown on the sound page",
+    "licence_checked": "2026-12-04",
+    "bytes": 26040
+  },
+  "chime": {
+    "file": "sfx/source/chime-333696.mp3",
+    "freesound_id": "333696",
+    "title": "Thin bell ding 1",
+    "author": "Khrinx",
+    "page": "https://freesound.org/people/Khrinx/sounds/333696/",
+    "preview_url": "https://cdn.freesound.org/previews/333/333696_1187042-lq.mp3",
+    "licence": "Creative Commons 0 (CC0 1.0), shown on the sound page",
+    "licence_checked": "2026-12-04",
+    "bytes": 17448
+  }
+}

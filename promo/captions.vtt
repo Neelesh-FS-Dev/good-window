@@ -1,0 +1,41 @@
+WEBVTT
+
+b2-hook
+00:00:02.650 --> 00:00:07.090
+Planning a walk or a run?
+Not sure when the weather is right?
+
+b3a-add-place
+00:00:07.550 --> 00:00:11.318
+Add a place, search for your city,
+and pick a result.
+
+b3b-forecast
+00:00:16.050 --> 00:00:20.634
+Each hour gets a score
+for walk, run, cycle or dining.
+
+b3c-alert
+00:00:24.050 --> 00:00:27.626
+Set an alert for one activity
+at one place.
+
+b4a-card-score
+00:00:28.083 --> 00:00:29.955
+Every score has a label.
+
+b4b-card-offline
+00:00:30.417 --> 00:00:33.705
+Offline, the last forecast still shows.
+
+b4c-card-window
+00:00:34.183 --> 00:00:36.055
+One good window, one alert.
+
+b5-built-with
+00:00:36.517 --> 00:00:39.469
+Built with Expo, React Native and Go.
+
+b6-cta
+00:00:40.517 --> 00:00:42.389
+The code is on GitHub.

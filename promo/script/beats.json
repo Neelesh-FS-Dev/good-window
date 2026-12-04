@@ -1,0 +1,131 @@
+{
+  "_about": "Beat script, English. 'vo' is the narration line: it is spoken (neural voice) and shown as the caption (captions.srt, captions.vtt and the on-screen caption). 'duration' is the minimum length of the beat in seconds. A beat with a voice line is at least lead + spoken line + tail long (tools/build_timeline.py takes the longer of the two). The silent logo beat keeps its duration. 'facts' lists the facts.json entries a beat relies on; tools/check_claims.py checks that they resolve.",
+  "voice_mode": "neural",
+  "language": "en",
+  "beats": [
+    {
+      "id": "b1-logo",
+      "name": "Logo reveal",
+      "duration": 2.5,
+      "vo": null,
+      "on_screen": "App icon blooms in, then the 'Good Window' wordmark.",
+      "facts": [
+        "F-28",
+        "F-27"
+      ]
+    },
+    {
+      "id": "b2-hook",
+      "name": "Hook",
+      "duration": 4.0,
+      "vo": "Planning a walk or a run?\nNot sure when the weather is right?",
+      "on_screen_large": "Planning a walk or a run?\nNot sure when the weather is right?",
+      "facts": [
+        "core_message",
+        "hook_problem"
+      ]
+    },
+    {
+      "id": "b3a-add-place",
+      "name": "Live app flow 1: add a place",
+      "duration": 8.5,
+      "vo": "Add a place, search for your city,\nand pick a result.",
+      "on_screen_caption": "Add a place: search, then pick a result",
+      "facts": [
+        "F-13",
+        "flow-1-add-place"
+      ]
+    },
+    {
+      "id": "b3b-forecast",
+      "name": "Live app flow 2: forecast and activities",
+      "duration": 8.0,
+      "vo": "Each hour gets a score\nfor walk, run, cycle or dining.",
+      "on_screen_caption": "48-hour forecast, one score per activity",
+      "facts": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "flow-2-forecast-activities"
+      ]
+    },
+    {
+      "id": "b3c-alert",
+      "name": "Live app flow 3: alert",
+      "duration": 3.5,
+      "vo": "Set an alert for one activity\nat one place.",
+      "on_screen_caption": "Alerts for a place, per activity",
+      "facts": [
+        "F-10",
+        "F-11",
+        "flow-3-alert"
+      ]
+    },
+    {
+      "id": "b4a-card-score",
+      "name": "Feature card 1",
+      "duration": 2.0,
+      "vo": "Every score has a label.",
+      "card": {
+        "title": "Scores with labels",
+        "line": "Great, Good, Fair, Poor or Avoid."
+      },
+      "facts": [
+        "F-03",
+        "F-04"
+      ]
+    },
+    {
+      "id": "b4b-card-offline",
+      "name": "Feature card 2",
+      "duration": 2.8,
+      "vo": "Offline, the last forecast still shows.",
+      "card": {
+        "title": "Works offline",
+        "line": "Your last saved forecast stays on the phone."
+      },
+      "facts": [
+        "F-09"
+      ]
+    },
+    {
+      "id": "b4c-card-window",
+      "name": "Feature card 3",
+      "duration": 2.2,
+      "vo": "One good window, one alert.",
+      "card": {
+        "title": "One window, one alert",
+        "line": "Each good window is alerted at most once."
+      },
+      "facts": [
+        "F-10"
+      ]
+    },
+    {
+      "id": "b5-built-with",
+      "name": "Built with",
+      "duration": 4.0,
+      "vo": "Built with Expo, React Native and Go.",
+      "on_screen": "Built with. Chips: Expo, React Native, Go, PostgreSQL, Redis, Open-Meteo. Attribution: Weather data by Open-Meteo.com",
+      "facts": [
+        "F-21",
+        "F-23",
+        "F-25",
+        "F-26"
+      ]
+    },
+    {
+      "id": "b6-cta",
+      "name": "Call to action",
+      "duration": 2.5,
+      "vo": "The code is on GitHub.",
+      "on_screen": "Good Window end card. Repo link from config.json. App link: MISSING (see facts.json project.app_link), shown only once config.json has one.",
+      "facts": [
+        "project.repo_url",
+        "project.app_link"
+      ]
+    }
+  ],
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-5%"
+}

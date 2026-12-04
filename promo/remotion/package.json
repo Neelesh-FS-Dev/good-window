@@ -1,0 +1,27 @@
+{
+  "name": "good-window-promo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Promo video renderer for Good Window (Remotion). Renders from promo/timeline.json and promo/audio.",
+  "scripts": {
+    "sync": "bash ../tools/sync_assets.sh",
+    "studio": "bash ../tools/sync_assets.sh && remotion studio src/index.ts",
+    "draft:4x5": "bash ../tools/sync_assets.sh && remotion render src/index.ts Promo-4x5 ../tmp/draft/draft-4x5.mp4 --codec=h264 --audio-codec=aac --fps=30",
+    "draft:16x9": "bash ../tools/sync_assets.sh && remotion render src/index.ts Promo-16x9 ../tmp/draft/draft-16x9.mp4 --codec=h264 --audio-codec=aac --fps=30",
+    "final:4x5": "FINAL=1 bash ../tools/sync_assets.sh && remotion render src/index.ts Promo-4x5 ../outputs/final-1080x1350.mp4 --codec=h264 --audio-codec=aac --fps=30",
+    "final:16x9": "FINAL=1 bash ../tools/sync_assets.sh && remotion render src/index.ts Promo-16x9 ../outputs/final-1920x1080.mp4 --codec=h264 --audio-codec=aac --fps=30",
+    "thumbnail": "bash ../tools/sync_assets.sh && remotion still src/index.ts Thumbnail ../outputs/thumbnail.png"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@remotion/cli": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "_about": "Facts for the Good Window promo video. Every claim used in the script must have an entry here. Each entry has a source: a repo file path (with line where useful) or a command output. Entries under 'limits' are things the video must NOT claim.",
+  "_generated": "2026-12-04",
+  "project": {
+    "name": { "value": "Good Window", "source": "mobile/app.json (expo.name)" },
+    "repo_url": { "value": "https://github.com/Neelesh-FS-Dev/good-window", "source": "git remote -v (origin) and `gh repo view Neelesh-FS-Dev/good-window --json visibility` -> {\"visibility\":\"PUBLIC\"}" },
+    "app_link": { "value": null, "source": "README.md 'Start here': web build 'runs only on localhost' and 'blocked on a public live link'. No public deployment exists in the repo.", "status": "MISSING" },
+    "commit_count": { "value": 1, "source": "`git rev-list --count HEAD` -> 1 (commit a6e5131, 'Initial Good Window: Go API, worker, Expo app'). The repo has only one commit, so 'last 30 commits' is that one commit." },
+    "logo_file": { "value": "mobile/assets/icon.png (1024x1024)", "source": "file command output; visual inspection" }
+  },
+  "core_message": {
+    "text": "Good Window tells you when the weather is good for a walk, a run, a ride or outdoor dining, for the places you save.",
+    "source": "README.md line 3"
+  },
+  "hook_problem": {
+    "text": "Planning a walk or a run? Not sure when the weather is right?",
+    "source": "Restates core_message (README.md line 3): walk, run, ride or outdoor dining, for the places you save. The problem framing is ours; it makes no claim beyond core_message."
+  },
+  "hook_line": {
+    "value": "Planning a walk or a run?\nNot sure when the weather is right?",
+    "source": "Same words as hook_problem.text; shown large on screen in beat b2-hook."
+  },
+  "features": [
+    {
+      "id": "F-01",
+      "claim": "Activities are walk, run, cycle and outdoor dining.",
+      "source": "mobile/app/place/[id].tsx (ACTIVITIES array: Walk, Run, Cycle, Outdoor dining)"
+    },
+    {
+      "id": "F-02",
+      "claim": "The forecast covers 48 hours from the current hour.",
+      "source": "api/internal/service/timeline.go:12 (`const Horizon = 48`) and docs/SCORING.md section 9"
+    },
+    {
+      "id": "F-03",
+      "claim": "Each hour gets a score from 0 to 100 with one of five labels: Great (80-100), Good (60-79), Fair (40-59), Poor (20-39), Avoid (0-19).",
+      "source": "docs/SCORING.md section 8; mobile/src/lib/score.ts:3-9 (RATING_LABEL)"
+    },
+    {
+      "id": "F-04",
+      "claim": "The rating word is always shown next to the number. Colour is never the only signal.",
+      "source": "docs/SCORING.md section 8 ('The label is always displayed next to the number')"
+    },
+    {
+      "id": "F-05",
+      "claim": "Score factors: feels-like temperature, chance of rain, wind, UV, air quality (European AQI, from CAMS) and daylight. Weights differ per activity.",
+      "source": "docs/SCORING.md sections 1, 3 and 4"
+    },
+    {
+      "id": "F-06",
+      "claim": "Safety caps apply. A forecast thunderstorm caps the hour at 0 ('Thunderstorm expected'). Gusts of 60 km/h or more cap it at 20.",
+      "source": "docs/SCORING.md section 5 (rules C1 and C2)"
+    },
+    {
+      "id": "F-07",
+      "claim": "A good hour scores 60 or more. A good window is a run of consecutive good hours. The best window is the one with the highest mean score.",
+      "source": "docs/SCORING.md section 9; api/internal/scoring/window.go:9 (GoodThreshold = 60)"
+    },
+    {
+      "id": "F-08",
+      "claim": "Each activity has a tolerance setting: Strict, Standard (default) or Relaxed.",
+      "source": "mobile/app/activities.tsx (TOLERANCE array)"
+    },
+    {
+      "id": "F-09",
+      "claim": "The app keeps the last forecast for each place and activity on the phone. When offline it shows 'Offline. Showing the forecast saved at ...' with the save time.",
+      "source": "mobile/src/data/forecastCache.ts:6,10,21 (CachedForecast with savedAt); mobile/src/components/StatusBanner.tsx (offline text)"
+    },
+    {
+      "id": "F-10",
+      "claim": "Alerts are per place and per activity. Each good window is notified at most once for the same alert, and overlapping windows are not sent again.",
+      "source": "docs/SCORING.md section 10 (Deduplication); docs/adr/0005-alert-dedupe-and-rate-limit.md (Decision)"
+    },
+    {
+      "id": "F-11",
+      "claim": "A forecast screen has an 'Alerts for <place>' button. The alerts screen has an 'Alert me for <activity>' button for each activity.",
+      "source": "mobile/app/place/[id].tsx (Button label `Alerts for ${label}`); mobile/app/alerts.tsx:78 (`Alert me for ${NAMES[a]}`)"
+    },
+    {
+      "id": "F-12",
+      "claim": "Quiet hours: no alert pushes are sent during the user's quiet hours. A window that is skipped is sent after quiet hours end, if it has not started yet.",
+      "source": "docs/SCORING.md section 10 (Quiet hours); mobile/app/quiet-hours.tsx; docs/adr/0005 (Quiet hours)"
+    },
+    {
+      "id": "F-13",
+      "claim": "Add a place: search by city or area, pick a result, and the place is saved and its forecast opens. Placeholder example text is 'For example, Pune'.",
+      "source": "mobile/app/add-place.tsx (debounced search 400 ms; choose() saves and routes to place/[id]; placeholder 'For example, Pune')"
+    },
+    {
+      "id": "F-14",
+      "claim": "The app has seven screens: Places, Add a place, Forecast, Activities, Alerts, Quiet hours and Settings.",
+      "source": "mobile/app/_layout.tsx (Stack.Screen list has 7 entries); README.md 'Mobile app' section"
+    },
+    {
+      "id": "F-15",
+      "claim": "Settings can export your data as JSON and delete your account.",
+      "source": "mobile/app/settings.tsx ('Export my data', 'Delete my account')"
+    },
+    {
+      "id": "F-16",
+      "claim": "Accessibility: controls are at least 44 pt, text scales with the system setting up to 2.5x, and the loading pulse turns off with reduced motion.",
+      "source": "design/tokens.json (touchTarget.min 44; maxFontSizeMultiplier 2.5); README.md 'Mobile app' section"
+    },
+    {
+      "id": "F-17",
+      "claim": "A test checks WCAG AA contrast for every text and background pair in light and dark themes.",
+      "source": "mobile/__tests__/theme/contrast.test.ts (file exists; passes in jest run below)"
+    },
+    {
+      "id": "F-18",
+      "claim": "Colours, type and spacing come from one token file (design/tokens.json) and are generated into the app. CI fails if the generated file is out of date.",
+      "source": "design/tokens.json ($description); README.md 'Mobile app' section"
+    },
+    {
+      "id": "F-19",
+      "claim": "Mobile unit tests: 64 pass in 6 suites.",
+      "source": "command output: `npx jest --coverage=false` in mobile/ -> 'Tests: 64 passed, 64 total', 'Test Suites: 6 passed, 6 total' (run in this session, exit 0)"
+    },
+    {
+      "id": "F-20",
+      "claim": "The Go API and worker have automated tests against PostgreSQL and Redis.",
+      "source": "README.md 'Start here' table and 'Test status' table (claim from README; not re-run for this video)"
+    },
+    {
+      "id": "F-21",
+      "claim": "The API is written in Go 1.26 with the chi router, pgx for PostgreSQL, go-redis for Redis and JWT (v5) for sign-in tokens.",
+      "source": "api/go.mod (go 1.26.0; github.com/go-chi/chi/v5; github.com/jackc/pgx/v5; github.com/redis/go-redis/v9; github.com/golang-jwt/jwt/v5)"
+    },
+    {
+      "id": "F-22",
+      "claim": "The worker re-checks forecasts every 15 minutes by default.",
+      "source": "README.md environment table (WORKER_TICK default 15m); docs/adr/0005 Context ('re-evaluates forecasts every 15 minutes')"
+    },
+    {
+      "id": "F-23",
+      "claim": "The mobile app is built with Expo (SDK ~52), React Native 0.76.9, Expo Router and TypeScript.",
+      "source": "mobile/package.json (expo ~52.0.0; react-native 0.76.9; expo-router ~4.0.0; typescript ~5.3.3)"
+    },
+    {
+      "id": "F-24",
+      "claim": "The refresh token is stored with the device keychain on native (expo-secure-store).",
+      "source": "mobile/package.json (expo-secure-store ~14.0.1); README.md 'Known gaps' / 'Web preview is a demo target only' (native apps use the device keychain)"
+    },
+    {
+      "id": "F-25",
+      "claim": "Services run in Docker Compose: PostgreSQL, Redis, the API and the worker.",
+      "source": "docker-compose.yml (services postgres, redis, api, worker)"
+    },
+    {
+      "id": "F-26",
+      "claim": "Forecast, air quality and place search come from Open-Meteo. The required attribution is 'Weather data by Open-Meteo.com'.",
+      "source": "docs/PROVIDERS.md 'Providers in use' and 'Attribution strings'"
+    },
+    {
+      "id": "F-27",
+      "claim": "Brand colours: primary teal #075E75 (the app's primary token), background #F5F8FA, text #0F1B24, and accent sun #F8EDCC.",
+      "source": "design/tokens.json themes.light (primary #075E75; background #F5F8FA; textPrimary #0F1B24); sampled pixels in mobile/assets/icon.png: sky #075E75, sun #F8EDCC, ground #E3F2D6. #F8EDCC equals scoreFair.bg token, #E3F2D6 equals scoreGood.bg token."
+    },
+    {
+      "id": "F-28",
+      "claim": "App icon: a cream half-sun rising over a horizon, on a teal background.",
+      "source": "visual inspection of mobile/assets/icon.png; colours sampled with ffmpeg (crop=1:1 pixel reads)"
+    },
+    {
+      "id": "F-29",
+      "claim": "Type: the platform system font is used (SF Pro on iOS, Roboto on Android). No custom font is bundled in the app.",
+      "source": "design/tokens.json typography.fontFamily (null = platform system font)"
+    }
+  ],
+  "flows_on_screen": [
+    {
+      "id": "flow-1-add-place",
+      "steps": ["Places screen: tap 'Add a place'", "type a city (placeholder 'For example, Pune')", "tap a search result", "forecast screen opens for the saved place"],
+      "source": "mobile/app/index.tsx (button 'Add a place'); mobile/app/add-place.tsx",
+      "needs": "live backend (API + Open-Meteo geocoding). Real network data only."
+    },
+    {
+      "id": "flow-2-forecast-activities",
+      "steps": ["forecast screen shows the 'Best window' card", "tap Run, Cycle or Outdoor dining tabs", "hourly rows update for the chosen activity"],
+      "source": "mobile/app/place/[id].tsx (tablist; 'Best window' card; HourRow list)",
+      "needs": "live backend. Real forecast data only."
+    },
+    {
+      "id": "flow-3-alert",
+      "steps": ["forecast screen: tap 'Alerts for <place>'", "tap 'Alert me for Walking'", "message 'Alert created for walking.' appears"],
+      "source": "mobile/app/place/[id].tsx; mobile/app/alerts.tsx:78 and create() (POST /v1/alerts)",
+      "needs": "live backend and a signed-in anonymous session (created automatically on first load)."
+    }
+  ],
+  "limits": [
+    { "id": "L-01", "must_not_claim": "The app is on the App Store, Google Play or any store.", "source": "README.md 'Where things stand': not released; iOS native build blocked" },
+    { "id": "L-02", "must_not_claim": "The app has been tested on a real phone or simulator.", "source": "README.md 'Where things stand': 'Not run on a real device or simulator yet'" },
+    { "id": "L-03", "must_not_claim": "Alert push notifications are delivered.", "source": "README.md 'Release configuration': without APNs/FCM credentials 'alerts are logged, not sent'" },
+    { "id": "L-04", "must_not_claim": "The service is free for commercial use or ready for a public launch.", "source": "docs/PROVIDERS.md status 'blocking for launch': free Open-Meteo endpoint is non-commercial" },
+    { "id": "L-05", "must_not_claim": "There is a public web app link.", "source": "README.md 'Start here' and 'What is left' item 3" },
+    { "id": "L-06", "must_not_claim": "End-to-end tests pass.", "source": "README.md test status: Maestro flows 'written, not yet run'" },
+    { "id": "L-07", "must_not_claim": "Alert score and hours can be changed in the app.", "source": "README.md 'Known gaps': app uses defaults (score 60, 2 hours)" },
+    { "id": "L-08", "must_not_claim": "A capacity or speed figure such as p95 57 ms.", "source": "README.md 'Load test': measured once on one local machine; 'not a capacity claim'. Not used in the video." },
+    { "id": "L-09", "must_not_claim": "The web build is safe for production users.", "source": "README.md: web tokens in localStorage, 'demo target only'" }
+  ],
+  "not_used_with_reason": [
+    "F-08 is used only as a setting name, not as a claim about how it changes scores beyond docs/SCORING.md section 7 (strict 0.8x, relaxed 1.25x).",
+    "Load test numbers (README) are not used because of the one-machine, one-run caveat (L-08)."
+  ],
+  "measured_this_session": {
+    "jest": "64 passed of 64, 6 suites, exit 0 (command: npx jest --coverage=false in mobile/)",
+    "git_status_unchanged_after_jest": true,
+    "icon_pixels": "sky #075E75, sun #F8EDCC, ground #E3F2D6 (ffmpeg crop=1:1 reads of mobile/assets/icon.png)"
+  }
+}
