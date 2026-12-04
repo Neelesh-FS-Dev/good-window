@@ -1,0 +1,15 @@
+# End-to-end: turn on an alert for a place, then check that the saved forecast still shows offline.
+appId: app.goodwindow.mobile
+---
+- launchApp
+- tapOn: "Pune"
+- tapOn: "Alerts for Pune"
+- tapOn: "Alert me for walking"
+- assertVisible: "Alert created for walking."
+- tapOn: "Alert me for walking"
+- assertVisible: "You already have this alert."
+- stopApp
+# Put the device in airplane mode before this step; Maestro cannot toggle it portably.
+- launchApp
+- tapOn: "Pune"
+- assertVisible: "Offline. Showing the forecast saved at .*"

@@ -1,0 +1,9 @@
+{
+  "cli": { "version": ">= 12.0.0" },
+  "build": {
+    "development": { "developmentClient": true, "distribution": "internal", "env": { "EXPO_PUBLIC_API_URL": "http://localhost:8080" } },
+    "preview": { "distribution": "internal", "env": { "EXPO_PUBLIC_API_URL": "https://api-staging.goodwindow.app" } },
+    "production": { "env": { "EXPO_PUBLIC_API_URL": "https://api.goodwindow.app" }, "autoIncrement": true }
+  },
+  "submit": { "production": {} }
+}

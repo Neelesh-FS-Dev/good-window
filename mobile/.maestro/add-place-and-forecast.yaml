@@ -1,0 +1,19 @@
+# End-to-end: a new user adds a place and reads its 48-hour forecast.
+# Needs a development build pointed at a running API (docker compose up). Run: maestro test .maestro/
+appId: app.goodwindow.mobile
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Places"
+- tapOn: "Add a place"
+- tapOn: "Search by city or area"
+- inputText: "Pune"
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: "Pune, Maharashtra, India"
+- assertVisible: "Best window"
+- assertVisible: "Walk"
+- tapOn: "Cycle"
+- assertVisible:
+    text: ".*Forecast updated.*"
+    regex: true

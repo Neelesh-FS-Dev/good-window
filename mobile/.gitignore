@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+coverage/
+*.p8
+google-services.json
+GoogleService-Info.plist
+.env.local
+ios/
+android/

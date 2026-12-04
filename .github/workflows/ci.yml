@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API (vet, race tests, build, contract)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: goodwind_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/goodwind_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache-dependency-path: api/go.sum
+      - name: Format
+        working-directory: api
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        working-directory: api
+        run: go vet ./...
+      - name: Test (race, serial, real Postgres)
+        working-directory: api
+        run: go test -race -count=1 -p 1 -coverprofile=coverage.out ./...
+      - name: Build binaries
+        working-directory: api
+        run: go build ./cmd/api ./cmd/worker
+      - name: Build image
+        run: docker build -t goodwind-api:ci api
+      - name: Lint (golangci-lint)
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          working-directory: api
+
+  mobile:
+    name: Mobile (typecheck, lint, tests, tokens)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - name: Tokens are generated from design/tokens.json
+        run: npm run tokens && git diff --exit-code -- src/theme/tokens.generated.ts
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test -- --ci --coverage

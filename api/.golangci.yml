@@ -1,0 +1,16 @@
+version: "2"
+run:
+  timeout: 5m
+linters:
+  default: standard
+  enable:
+    - errcheck
+    - staticcheck
+    - unused
+    - gosec
+    - bodyclose
+    - errorlint
+  settings:
+    gosec:
+      excludes:
+        - G104 # error handling is reviewed per call site; errcheck covers the rest

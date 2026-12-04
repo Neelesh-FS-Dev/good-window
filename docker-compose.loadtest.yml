@@ -1,0 +1,7 @@
+# Load-test override ONLY. Trusts X-Forwarded-For so each k6 virtual user signs up from its
+# own address (anonymous sign-up is limited to 5/hour per IP). Never use in production.
+# Run: docker-compose -f docker-compose.yml -f docker-compose.loadtest.yml up -d
+services:
+  api:
+    environment:
+      TRUST_PROXY_HEADERS: "true"
