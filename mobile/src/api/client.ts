@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import { deleteToken, getToken, setToken } from "./tokenStorage";
 import type { AuthTokens } from "./types";
 
 const ACCESS_KEY = "gw.access";
@@ -29,14 +29,14 @@ let refreshing: Promise<boolean> | null = null;
 
 async function storeTokens(t: AuthTokens) {
   accessToken = t.access_token;
-  await SecureStore.setItemAsync(ACCESS_KEY, t.access_token);
-  await SecureStore.setItemAsync(REFRESH_KEY, t.refresh_token);
+  await setToken(ACCESS_KEY, t.access_token);
+  await setToken(REFRESH_KEY, t.refresh_token);
 }
 
 export async function clearSession() {
   accessToken = null;
-  await SecureStore.deleteItemAsync(ACCESS_KEY);
-  await SecureStore.deleteItemAsync(REFRESH_KEY);
+  await deleteToken(ACCESS_KEY);
+  await deleteToken(REFRESH_KEY);
 }
 
 async function send(method: string, path: string, body: unknown, token: string | null): Promise<Response> {
@@ -58,7 +58,7 @@ async function send(method: string, path: string, body: unknown, token: string |
 function refresh(): Promise<boolean> {
   if (!refreshing) {
     refreshing = (async () => {
-      const current = await SecureStore.getItemAsync(REFRESH_KEY);
+      const current = await getToken(REFRESH_KEY);
       if (!current) return false;
       const res = await send("POST", "/v1/auth/refresh", { refresh_token: current }, null);
       if (!res.ok) {
@@ -91,7 +91,7 @@ async function toError(res: Response): Promise<ApiError> {
 
 // request sends an authenticated call. On 401 it refreshes once and retries.
 export async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
-  if (accessToken === null) accessToken = await SecureStore.getItemAsync(ACCESS_KEY);
+  if (accessToken === null) accessToken = await getToken(ACCESS_KEY);
   let res = await send(method, path, body, accessToken);
   if (res.status === 401 && (await refresh())) {
     res = await send(method, path, body, accessToken);
@@ -103,7 +103,7 @@ export async function request<T>(method: string, path: string, body?: unknown): 
 
 // ensureSession creates an anonymous account on first launch.
 export async function ensureSession(): Promise<void> {
-  if (await SecureStore.getItemAsync(REFRESH_KEY)) return;
+  if (await getToken(REFRESH_KEY)) return;
   const res = await send("POST", "/v1/auth/anonymous", undefined, null);
   if (!res.ok) throw await toError(res);
   await storeTokens((await res.json()) as AuthTokens);

@@ -2,6 +2,48 @@
 
 Good Window tells you when the weather is good for a walk, a run, a ride or outdoor dining, for the places you save. It sends one alert per good window and keeps the last forecast on the phone for offline use.
 
+## Start here
+
+Read this first. It is the shortest path from a fresh clone to a running app, and the list of what is still open.
+
+**Where things stand (as of this commit)**
+
+| Area | State |
+|---|---|
+| Go API and worker | Built, tested against PostgreSQL and Redis, lint clean, Docker image builds, runs in Docker Compose |
+| Mobile app (Expo) | Built, 64 unit tests pass, Android and web bundles export. Web preview works in Chromium. **Not run on a real device or simulator yet** |
+| CI on GitHub | Mobile job passes. API job failed on the first push because of a golangci-lint version mismatch; the fix is in the working tree but **not pushed yet** |
+| iOS native build | **Blocked** on Xcode 27 by the `fmt` library bundled with React Native 0.76 |
+| Android emulator | **Not set up** on this machine |
+| Maestro end-to-end flows | Written in `mobile/.maestro/`, **not run** |
+| Launch items | Commercial Open-Meteo plan, APNs/FCM credentials, a public web deployment, and confirmation of the CAMS attribution wording |
+
+**To run it locally (about 15 minutes):**
+
+1. Install Go 1.26+, Node 22+, and Docker (or Colima on macOS).
+2. `cp .env.example .env` and set `JWT_SIGNING_KEY` (`openssl rand -hex 32`). Leave the CORS line in place, or add it if you want the web preview: `CORS_ALLOWED_ORIGINS=http://localhost:4173,http://127.0.0.1:4173`.
+3. `docker-compose up -d --build`, then check `curl localhost:8090/readyz`.
+4. `cd mobile && npm ci && echo "EXPO_PUBLIC_API_URL=http://localhost:8090" > .env.local && npm start`. Press `i` for the iOS simulator if Xcode builds on your machine, or `a` for Android, or open the web preview below.
+5. Web preview: `npx expo export -p web --output-dir dist`, then serve `dist/` with a single-page-app fallback (unknown paths return `index.html`), for example on port 4173. The API must allow that origin (step 2).
+
+**If something fails**
+
+- *"Could not start" on first load:* the API is unreachable or CORS blocks the origin. Check `CORS_ALLOWED_ORIGINS` and `curl localhost:8090/readyz`.
+- *Sign-up returns 429:* anonymous accounts are limited to 5 per hour per IP. For local testing, clear the rate-limit counters in the compose Redis: `docker exec <redis-container> redis-cli FLUSHDB` (this also clears the forecast cache and the worker lock; accounts and refresh tokens live in PostgreSQL, so your sign-in survives).
+- *Port already in use:* the host ports (API 8090, PostgreSQL 25432, Redis 6380) are chosen to avoid common local services. Change them in `docker-compose.yml` and in `Makefile` if they clash.
+- *`make test` cannot connect:* create the database once with `docker-compose exec postgres createdb -U goodwind goodwind_test`.
+
+**What is left, in order**
+
+1. Commit and push the two pending changes: the golangci-lint version pin in `.github/workflows/ci.yml` (`v2.15.0`, the version that passed locally) and the web token storage in `mobile/src/api/`. Then confirm the API job passes on GitHub.
+2. Run the app on a real target. Either set up an Android emulator and build the dev client, or fix the iOS build (see Known gaps). Then run the Maestro flows in `mobile/.maestro/`.
+3. Deploy the web build somewhere public so there is a live link. Until then, the web build runs only on localhost.
+4. Launch blockers outside the code: a commercial Open-Meteo plan with `OPEN_METEO_API_KEY`, APNs and FCM credentials for real pushes, and a check of the CAMS attribution wording (`docs/PROVIDERS.md`).
+
+**Web preview is a demo target only.** On the web, tokens are kept in `localStorage`, which any script on the page can read. The native apps use the device keychain (`expo-secure-store`). Do not ship the web build as a production client without moving the tokens to an httpOnly cookie or a backend session.
+
+**Not in this repository:** a short LinkedIn walkthrough video is being produced in a separate folder outside the repo. It is blocked on a public live link, and it was not published.
+
 ## Repository layout
 
 | Path | What it is |
@@ -157,6 +199,8 @@ Forecast data is from Open-Meteo.com (CC BY 4.0). Air quality data is from the C
 ## Known gaps
 
 - **iOS native build on Xcode 27 is blocked.** The Pods build fails in `fmt` (a dependency of React Native 0.76) on Xcode 27's compiler. `mobile/plugins/withPodDeploymentTarget.js` already raises the deployment targets to iOS 15.1; the `fmt` failure needs a dependency upgrade or an older Xcode.
-- **No Android emulator image is set up on this machine yet,** so the Maestro flows have not been run on a device.
+- **No Android emulator image is set up on this machine,** so the Maestro flows have not been run on a device.
+- **CI on GitHub:** the first run (on push) passed the mobile job and failed the API lint step with a golangci-lint version mismatch. The fix is in the working tree and needs a push.
 - **Docker image** builds locally. It has not been run in a production-like environment.
-- **Alert minimum score and hours** can be changed through the API but the app uses the defaults (score 60, 2 hours).
+- **Alert minimum score and hours** can be changed through the API, but the app uses the defaults (score 60, 2 hours).
+- **Web tokens** are stored in `localStorage` (see the warning in Start here).
